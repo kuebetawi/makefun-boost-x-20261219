@@ -20,6 +20,9 @@ for (const post of posts) {
   }
 }
 
+if (new Set(posts).size !== posts.length) {
+  throw new Error("POSTS.json must not list the same post twice.");
+}
 mkdirSync(outputDir, { recursive: true });
 copyFileSync(source, join(outputDir, "POSTS.json"));
 console.log(`Copied POSTS.json with ${posts.length} post address(es).`);
